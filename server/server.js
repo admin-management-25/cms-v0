@@ -58,7 +58,7 @@ const connectDB = async () => {
       serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 30s
       socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
       maxPoolSize: 10, // Maintain up to 10 socket connections
-      minPoolSize: 1, // Minimum pool size
+      minPoolSize: 1, // Mi um pool size
     });
 
     console.log("✅ MongoDB connected successfully");
@@ -207,12 +207,14 @@ const serviceTypeRoutes = require("./routes/serviceTypes");
 const locationRoutes = require("./routes/locations");
 const hubRoutes = require("./routes/hubs");
 const areaNameRoutes = require("./routes/areaNames");
+const onboardingRoutes = require("./routes/onboarding");
 
 app.use("/api/services", authenticateToken, serviceRoutes);
 app.use("/api/service-types", authenticateToken, serviceTypeRoutes);
 app.use("/api/locations", authenticateToken, locationRoutes);
 app.use("/api/hubs", authenticateToken, hubRoutes);
 app.use("/api/area-names", authenticateToken, areaNameRoutes);
+app.use("/api/onboarding", authenticateToken, onboardingRoutes);
 
 // Initialize default admin
 async function initializeAdmin() {

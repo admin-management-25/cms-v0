@@ -1,181 +1,705 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+
+/* =========================================
+   CABLE NETWORK - CENTRAL THEME SYSTEM
+========================================= */
+
+:root,
+:root[data-theme="matte"] {
+  color-scheme: light;
+
+  /* Main surfaces */
+  --app-bg: #eae8e2;
+  --app-sidebar: #e5e3dc;
+  --app-sidebar-header: #e9e7e0;
+  --app-header: #f0eee8;
+  --app-card: #f3f1eb;
+  --app-surface: #eeece5;
+  --app-surface-alt: #e3e2da;
+  --app-input: #f7f6f1;
+
+  /* Borders */
+  --app-border: #d8d4ca;
+  --app-border-strong: #c9c6bc;
+
+  /* Text */
+  --app-text: #354454;
+  --app-text-secondary: #59616a;
+  --app-text-muted: #777a74;
+
+  /* Accent */
+  --app-accent: #405f80;
+  --app-accent-hover: #344f6b;
+  --app-accent-soft: #d5dfe7;
+  --app-accent-border: #c5d2de;
+
+  /* Status */
+  --app-danger: #a35e58;
+  --app-danger-soft: #eee2df;
+  --app-success: #587b66;
+  --app-success-soft: #e1e9e1;
+
+  /* Effects */
+  --app-shadow: 0 5px 20px rgba(45, 42, 35, 0.055);
+  --app-shadow-sm: 0 2px 8px rgba(45, 42, 35, 0.035);
+}
+
+/* =========================================
+   THEME 2 - COOL SLATE
+========================================= */
+
+:root[data-theme="slate"] {
+  color-scheme: light;
+
+  --app-bg: #e7ebef;
+  --app-sidebar: #dfe5eb;
+  --app-sidebar-header: #e6ebf0;
+  --app-header: #edf1f4;
+  --app-card: #f0f3f5;
+  --app-surface: #e8edf1;
+  --app-surface-alt: #dce3e9;
+  --app-input: #f5f7f9;
+
+  --app-border: #cbd4dc;
+  --app-border-strong: #b8c4ce;
+
+  --app-text: #344454;
+  --app-text-secondary: #526373;
+  --app-text-muted: #75828d;
+
+  --app-accent: #496b8a;
+  --app-accent-hover: #385875;
+  --app-accent-soft: #d8e3ec;
+  --app-accent-border: #c1d1df;
+
+  --app-danger: #a65e5e;
+  --app-danger-soft: #f0e1e1;
+  --app-success: #537b68;
+  --app-success-soft: #e0ebe5;
+
+  --app-shadow: 0 5px 20px rgba(38, 52, 65, 0.06);
+  --app-shadow-sm: 0 2px 8px rgba(38, 52, 65, 0.04);
+}
+
+/* =========================================
+   THEME 3 - DARK GRAPHITE
+========================================= */
+
+:root[data-theme="graphite"] {
+  color-scheme: dark;
+
+  --app-bg: #202832;
+  --app-sidebar: #1b242d;
+  --app-sidebar-header: #222d37;
+  --app-header: #26323d;
+  --app-card: #29343e;
+  --app-surface: #303b45;
+  --app-surface-alt: #37434e;
+  --app-input: #222d37;
+
+  --app-border: #3d4954;
+  --app-border-strong: #52606d;
+
+  --app-text: #e4e9ed;
+  --app-text-secondary: #c0cbd4;
+  --app-text-muted: #9ba8b3;
+
+  --app-accent: #91aec9;
+  --app-accent-hover: #a7c0d7;
+  --app-accent-soft: #35495b;
+  --app-accent-border: #4c657b;
+
+  --app-danger: #e09a94;
+  --app-danger-soft: #493334;
+  --app-success: #9bc3a6;
+  --app-success-soft: #304638;
+
+  --app-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+  --app-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================
+   GLOBAL APPLICATION SURFACES
+========================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
-    "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #f8f9fa;
+  background: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.App {
-  min-height: 100vh;
+.bg-app,
+.app-page {
+  background-color: var(--app-bg);
+  color: var(--app-text);
 }
 
-/* Global utility classes */
-.btn {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.app-sidebar {
+  background-color: var(--app-sidebar);
+  border-color: var(--app-border);
+  color: var(--app-text);
 }
 
-.btn-primary {
-  background-color: #3498db;
-  color: white;
+.app-sidebar-header,
+.app-sidebar-footer {
+  background-color: var(--app-sidebar-header);
+  border-color: var(--app-border);
 }
 
-.btn-primary:hover {
-  background-color: #2980b9;
+.app-header {
+  background-color: var(--app-header);
+  border-color: var(--app-border);
+  color: var(--app-text);
 }
 
-.btn-success {
-  background-color: #27ae60;
-  color: white;
+.app-card {
+  background-color: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  box-shadow: var(--app-shadow);
 }
 
-.btn-success:hover {
-  background-color: #229954;
+.app-panel {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
 }
 
-.btn-danger {
-  background-color: #e74c3c;
-  color: white;
+.app-input {
+  width: 100%;
+  background-color: var(--app-input);
+  color: var(--app-text);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.btn-danger:hover {
-  background-color: #c0392b;
+.app-input::placeholder {
+  color: var(--app-text-muted);
 }
 
-.btn-secondary {
-  background-color: #95a5a6;
-  color: white;
+.app-input:focus {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 12%, transparent);
 }
 
-.btn-secondary:hover {
-  background-color: #7f8c8d;
-}
-
-.card {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  margin-bottom: 20px;
-}
-
-.card-header {
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #e9ecef;
-}
-
-.card-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: #2c3e50;
-  margin: 0;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-label {
+.app-label {
   display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #333;
-  font-size: 14px;
+  color: var(--app-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
-.form-input {
+/* =========================================
+   BUTTONS
+========================================= */
+
+.app-button-primary {
+  background-color: var(--app-accent);
+  color: #ffffff;
+  border: 1px solid var(--app-accent);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.app-button-primary:hover {
+  background-color: var(--app-accent-hover);
+}
+
+.app-button-secondary {
+  background-color: var(--app-surface-alt);
+  color: var(--app-text-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.app-button-secondary:hover {
+  background-color: var(--app-border);
+}
+
+.app-danger-button {
+  color: var(--app-danger);
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.app-danger-button:hover {
+  background-color: var(--app-danger-soft);
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.app-sidebar-item {
+  display: flex;
+  align-items: center;
   width: 100%;
-  padding: 10px 12px;
-  border: 2px solid #e1e5e9;
-  border-radius: 6px;
-  font-size: 14px;
-  transition: border-color 0.2s ease;
+  color: var(--app-text-secondary);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.form-input:focus {
-  outline: none;
-  border-color: #3498db;
+.app-sidebar-item:hover {
+  background-color: var(--app-surface-alt);
+  color: var(--app-text);
 }
 
-.form-select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 2px solid #e1e5e9;
-  border-radius: 6px;
-  font-size: 14px;
-  background-color: white;
-  cursor: pointer;
+.app-sidebar-item.active {
+  background-color: var(--app-accent-soft);
+  color: var(--app-accent);
+  border-color: var(--app-accent-border);
+  box-shadow: inset 3px 0 0 var(--app-accent);
 }
 
-.form-select:focus {
-  outline: none;
-  border-color: #3498db;
+.app-tooltip {
+  background-color: var(--app-text);
+  color: var(--app-card);
+  box-shadow: var(--app-shadow-sm);
 }
 
-.table {
+.app-avatar {
+  background-color: var(--app-accent-soft);
+  color: var(--app-accent);
+  border: 1px solid var(--app-accent-border);
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.app-table-wrap {
+  overflow-x: auto;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+}
+
+.app-table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: var(--app-text);
 }
 
-.table th,
-.table td {
-  padding: 12px 15px;
+.app-table-head {
+  background-color: var(--app-surface-alt);
+  color: var(--app-text);
+}
+
+.app-table-head th {
+  padding: 1.15rem 1.25rem;
   text-align: left;
-  border-bottom: 1px solid #e9ecef;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--app-border);
 }
 
-.table th {
-  background-color: #f8f9fa;
+.app-table-row {
+  background-color: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  transition: background-color 0.2s;
+}
+
+.app-table-row:hover {
+  background-color: var(--app-surface-alt);
+}
+
+.app-table-cell {
+  padding: 1.15rem 1.25rem;
+  color: var(--app-text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.app-icon-chip {
+  background-color: var(--app-accent-soft);
+  color: var(--app-accent);
+  border: 1px solid var(--app-accent-border);
+  border-radius: 0.5rem;
+}
+
+/* =========================================
+   THEME SELECTOR
+========================================= */
+
+.app-theme-select {
+  appearance: none;
+  min-width: 145px;
+  padding: 0.55rem 2rem 0.55rem 0.8rem;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 0.55rem;
+  background-color: var(--app-input);
+  color: var(--app-text);
+  font-size: 0.85rem;
   font-weight: 600;
-  color: #2c3e50;
+  cursor: pointer;
+  outline: none;
 }
 
-.table tr:hover {
-  background-color: #f8f9fa;
+.app-theme-select:focus {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 12%, transparent);
 }
 
-.loading {
+/* =========================================
+   COMPATIBILITY WITH EXISTING APP CLASSES
+========================================= */
+
+.text-app-primary {
+  color: var(--app-text);
+}
+
+.text-app-secondary {
+  color: var(--app-text-secondary);
+}
+
+.text-app-muted {
+  color: var(--app-text-muted);
+}
+
+.text-app-danger {
+  color: var(--app-danger);
+}
+
+.border-app-light {
+  border-color: var(--app-border);
+}
+
+.hover-app-surface-alt:hover {
+  background-color: var(--app-surface-alt);
+}
+
+/* Form labels */
+.app-label {
+  color: var(--app-text-secondary);
+}
+
+/* Error notification */
+.app-alert-error {
+  color: var(--app-danger);
+  background: var(--app-danger-soft);
+  border: 1px solid var(--app-border);
+}
+
+/* Success notification */
+.app-alert-success {
+  color: var(--app-success);
+  background: var(--app-success-soft);
+  border: 1px solid var(--app-border);
+}
+
+/* Image preview */
+.app-image-preview {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-alt);
+}
+
+/* File input theme */
+.app-input[type="file"] {
+  cursor: pointer;
+}
+
+.app-input[type="file"]::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.4rem;
+  background: var(--app-surface-alt);
+  color: var(--app-text);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.app-input[type="file"]::file-selector-button:hover {
+  background: var(--app-accent-soft);
+}
+
+/* Danger button */
+.app-danger-button {
+  color: var(--app-danger);
+  background: var(--app-danger-soft);
+  border: 1px solid var(--app-border);
+}
+
+.app-danger-button:hover {
+  filter: brightness(0.96);
+}
+
+.app-empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface);
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+
+/* Service Type Icon Selector */
+.app-icon-option {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
-  color: #666;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  font-size: 1.35rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.6rem;
+  background: var(--app-input);
+  color: var(--app-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.error {
-  background-color: #fee;
-  color: #c33;
-  padding: 15px;
-  border-radius: 6px;
-  border: 1px solid #fcc;
-  margin-bottom: 20px;
+.app-icon-option:hover {
+  background: var(--app-accent-soft);
+  border-color: var(--app-accent);
+  transform: translateY(-2px);
 }
 
-.success {
-  background-color: #efe;
-  color: #363;
-  padding: 15px;
-  border-radius: 6px;
-  border: 1px solid #cfc;
-  margin-bottom: 20px;
+.app-icon-option.selected {
+  background: var(--app-accent-soft);
+  border: 2px solid var(--app-accent);
+  box-shadow: 0 0 0 2px var(--app-accent-border);
+}
+.app-onboarding-card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  box-shadow: var(--app-shadow-sm);
+  overflow: hidden;
+}
+
+/* Main heading area */
+.app-onboarding-header {
+  background: var(--app-header);
+  border-bottom: 1px solid var(--app-border);
+  padding: 22px 28px;
+}
+
+.app-onboarding-bg {
+  opacity: 0.12;
+  filter: blur(6px);
+}
+
+.app-onboarding-overlay {
+  background: var(--app-header);
+  opacity: 0.88;
+}
+
+.app-onboarding-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: var(--app-accent);
+  background: var(--app-accent-soft);
+  border: 1px solid var(--app-accent-border);
+}
+
+
+/* Progress */
+.app-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--app-surface-alt);
+  border: 1px solid var(--app-border);
+}
+
+.app-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--app-accent);
+  transition: width 0.3s ease;
+}
+
+/* Section Panels - Same Surface as DataTable */
+.app-onboarding-section {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-onboarding-section:hover {
+  border-color: var(--app-border-strong);
+  box-shadow: var(--app-shadow-sm);
+}
+
+/* Section heading */
+.app-onboarding-section-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 19px;
+  background: var(--app-surface-alt);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app-section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--app-accent);
+  background: var(--app-accent-soft);
+  border: 1px solid var(--app-accent-border);
+}
+
+.app-onboarding-section-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+/* Labels */
+.app-onboarding-section-body .app-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--app-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Inputs */
+.app-onboarding-section-body .app-input {
+  width: 100%;
+  min-height: 49px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: var(--app-text);
+  background: var(--app-input);
+  border: 1px solid var(--app-border-strong);
+  font-size: 0.925rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-onboarding-section-body .app-input::placeholder {
+  color: var(--app-text-muted);
+  opacity: 0.85;
+}
+
+.app-onboarding-section-body .app-input:hover {
+  border-color: var(--app-accent);
+}
+
+.app-onboarding-section-body .app-input:focus {
+  outline: none;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
+}
+
+/* Bottom action area */
+.app-onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-card);
+}
+
+/* Submit button */
+.app-onboarding-submit {
+  min-height: 48px;
+  min-width: 190px;
+  justify-content: center;
+  border-radius: 9px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* Validation */
+.app-input-error {
+  border-color: var(--app-danger) !important;
+}
+
+.app-input-error:focus {
+  box-shadow: 0 0 0 3px var(--app-danger-soft) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-onboarding-header {
+    padding: 18px;
+  }
+
+  .app-onboarding-footer {
+    padding: 17px 18px;
+  }
+
+  .app-onboarding-section-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-onboarding-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app-onboarding-submit {
+    width: 100%;
+  }
+}
+
+/* Inputs */
+.app-input-error {
+  border-color: var(--app-danger) !important;
+}
+
+.app-input-error:focus {
+  border-color: var(--app-danger) !important;
+  box-shadow: 0 0 0 3px var(--app-danger-soft) !important;
+}
+
+/* Password Toggle */
+.app-password-toggle {
+  color: var(--app-text-muted);
+}
+
+.app-password-toggle:hover {
+  color: var(--app-accent);
+}
+
+/* Submit */
+.app-onboarding-submit {
+  min-width: 190px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .app-onboarding-submit {
+    width: 100%;
+  }
 }

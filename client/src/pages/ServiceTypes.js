@@ -406,36 +406,57 @@ const ServiceTypes = () => {
     "🆒",
   ];
 
+  
   if (loading) {
     return <CableNetLoader />;
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900 p-4 sm:p-6 lg:p-8">
-      <div className="bg-white shadow-lg rounded-2xl p-6 lg:p-8">
-        {/* Header and Search */}
-        <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-          <h2 className="text-3xl font-bold text-gray-800 tracking-wide">
+    <div className="app-page min-h-screen p-4 sm:p-6 lg:p-8">
+      <div className="app-card rounded-2xl p-6 shadow-lg lg:p-8">
+
+        {/* Header */}
+        <div className="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <h2 className="text-2xl font-bold tracking-wide text-app-primary sm:text-3xl">
             Service Type Management
           </h2>
+
           <button
-            className="btn btn-primary"
+            className="app-button-primary"
             onClick={() => setShowForm(!showForm)}
           >
             {showForm ? "Cancel" : "Add New Service Type"}
           </button>
         </div>
 
-        {error && <div className="error">{error}</div>}
-        {success && <div className="success">{success}</div>}
+        {/* Notifications */}
+        {error && (
+          <div className="app-alert-error mb-4 rounded-lg px-4 py-3">
+            {error}
+          </div>
+        )}
 
+        {success && (
+          <div className="app-alert-success mb-4 rounded-lg px-4 py-3">
+            {success}
+          </div>
+        )}
+
+        {/* Service Type Form */}
         {showForm && (
-          <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
+          <form
+            onSubmit={handleSubmit}
+            className="app-panel mb-6 space-y-6 rounded-xl p-5 sm:p-6"
+          >
+            {/* Service Type Name */}
             <div className="form-group">
-              <label className="form-label">Service Type Name</label>
+              <label className="app-label mb-2 block">
+                Service Type Name
+              </label>
+
               <input
                 type="text"
-                className="form-input"
+                className="app-input w-full"
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -445,10 +466,14 @@ const ServiceTypes = () => {
               />
             </div>
 
+            {/* Service Selection */}
             <div className="form-group">
-              <label className="form-label">Service</label>
+              <label className="app-label mb-2 block">
+                Service
+              </label>
+
               <select
-                className="form-select"
+                className="app-input w-full"
                 value={formData.service}
                 onChange={(e) =>
                   setFormData({ ...formData, service: e.target.value })
@@ -456,6 +481,7 @@ const ServiceTypes = () => {
                 required
               >
                 <option value="">Select a service</option>
+
                 {services.map((service) => (
                   <option key={service._id} value={service._id}>
                     {service.name}
@@ -464,18 +490,28 @@ const ServiceTypes = () => {
               </select>
             </div>
 
+            {/* Color Selection */}
             <div className="form-group">
-              <label className="form-label">Color for Marking</label>
-              <div className="flex flex-col gap-4">
+              <label className="app-label mb-3 block">
+                Color for Marking
+              </label>
+
+              <div className="flex flex-col gap-5">
+
                 {/* Color Preview and Input */}
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-12 h-12 rounded-lg border border-gray-300 shadow-sm cursor-pointer"
-                    style={{ backgroundColor: formData.colorForMarking }}
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    className="h-12 w-12 shrink-0 rounded-lg border-2 border-app-light shadow-sm transition-transform hover:scale-105"
+                    style={{
+                      backgroundColor: formData.colorForMarking,
+                    }}
                     onClick={() =>
                       document.getElementById("colorPicker").click()
                     }
+                    title="Choose custom color"
                   />
+
                   <input
                     id="colorPicker"
                     type="color"
@@ -486,12 +522,13 @@ const ServiceTypes = () => {
                         colorForMarking: e.target.value,
                       })
                     }
-                    className="sr-only" // Hide the default color input but keep it functional
+                    className="sr-only"
                   />
-                  <div className="flex-1">
+
+                  <div className="min-w-0 flex-1">
                     <input
                       type="text"
-                      className="form-input"
+                      className="app-input w-full"
                       value={formData.colorForMarking}
                       onChange={(e) =>
                         setFormData({
@@ -506,64 +543,72 @@ const ServiceTypes = () => {
                 </div>
 
                 {/* Color Palette Grid */}
-                <div className="grid grid-cols-10 gap-2">
-                  {[
-                    "#FF0000",
-                    "#FF6B6B",
-                    "#FFA500",
-                    "#FFD93D",
-                    "#6BCF7F",
-                    "#4ECDC4",
-                    "#45B7D1",
-                    "#4D96FF",
-                    "#9B59B6",
-                    "#34495E",
-                    "#E74C3C",
-                    "#EC7063",
-                    "#E67E22",
-                    "#F1C40F",
-                    "#2ECC71",
-                    "#1ABC9C",
-                    "#3498DB",
-                    "#9B59B6",
-                    "#8E44AD",
-                    "#2C3E50",
-                    "#FF4757",
-                    "#FF6348",
-                    "#FFA502",
-                    "#FFFA65",
-                    "#7BED9F",
-                    "#70A1FF",
-                    "#5352ED",
-                    "#3742FA",
-                    "#2F3542",
-                    "#747D8C",
-                  ].map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      onClick={() =>
-                        setFormData({ ...formData, colorForMarking: color })
-                      }
-                      className="w-8 h-8 rounded border-2 border-gray-200 hover:border-gray-400 transition-all duration-200 hover:scale-110"
-                      style={{
-                        backgroundColor: color,
-                        borderColor:
-                          formData.colorForMarking === color
-                            ? "#3498db"
-                            : "#e5e7eb",
-                      }}
-                      title={color}
-                    />
-                  ))}
+                <div>
+                  <label className="app-label mb-3 block">
+                    Color Palette
+                  </label>
+
+                  <div className="grid grid-cols-5 gap-3 sm:grid-cols-8 lg:grid-cols-10">
+                    {[
+                      "#FF0000",
+                      "#FF6B6B",
+                      "#FFA500",
+                      "#FFD93D",
+                      "#6BCF7F",
+                      "#4ECDC4",
+                      "#45B7D1",
+                      "#4D96FF",
+                      "#9B59B6",
+                      "#34495E",
+                      "#E74C3C",
+                      "#EC7063",
+                      "#E67E22",
+                      "#F1C40F",
+                      "#2ECC71",
+                      "#1ABC9C",
+                      "#3498DB",
+                      "#9B59B6",
+                      "#8E44AD",
+                      "#2C3E50",
+                      "#FF4757",
+                      "#FF6348",
+                      "#FFA502",
+                      "#FFFA65",
+                      "#7BED9F",
+                      "#70A1FF",
+                      "#5352ED",
+                      "#3742FA",
+                      "#2F3542",
+                      "#747D8C",
+                    ].map((color) => (
+                      <button
+                        key={color}
+                        type="button"
+                        onClick={() =>
+                          setFormData({
+                            ...formData,
+                            colorForMarking: color,
+                          })
+                        }
+                        className={`h-9 w-full rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
+                          formData.colorForMarking.toUpperCase() === color
+                            ? "border-[var(--app-accent)] ring-2 ring-[var(--app-accent-soft)]"
+                            : "border-app-light"
+                        }`}
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    ))}
+                  </div>
                 </div>
 
-                {/* Popular Colors Section */}
-                <div className="mt-2">
-                  <label className="text-sm text-gray-600 mb-2 block">
+                {/* Popular Colors */}
+                <div>
+                  <label className="app-label mb-3 block">
                     Popular Colors
                   </label>
-                  <div className="grid grid-cols-5 gap-2">
+
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
                     {[
                       { name: "Red", value: "#FF0000" },
                       { name: "Green", value: "#00FF00" },
@@ -585,19 +630,18 @@ const ServiceTypes = () => {
                             colorForMarking: color.value,
                           })
                         }
-                        className="flex flex-col items-center gap-1 p-2 rounded-lg border border-gray-200 hover:border-gray-400 transition-all duration-200 hover:bg-gray-50"
-                        style={{
-                          borderColor:
-                            formData.colorForMarking === color.value
-                              ? "#3498db"
-                              : "#e5e7eb",
-                        }}
+                        className={`flex items-center gap-3 rounded-lg border p-3 transition-all duration-200 hover:bg-[var(--app-surface-alt)] ${
+                          formData.colorForMarking.toUpperCase() === color.value
+                            ? "border-[var(--app-accent)] bg-[var(--app-accent-soft)]"
+                            : "border-app-light"
+                        }`}
                       >
                         <div
-                          className="w-6 h-6 rounded border border-gray-300"
+                          className="h-7 w-7 shrink-0 rounded-md border border-app-light"
                           style={{ backgroundColor: color.value }}
                         />
-                        <span className="text-xs text-gray-600">
+
+                        <span className="text-sm font-medium text-app-secondary">
                           {color.name}
                         </span>
                       </button>
@@ -607,58 +651,69 @@ const ServiceTypes = () => {
               </div>
             </div>
 
+            {/* Icon Selection */}
             <div className="form-group">
-              <label className="form-label">Icon</label>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(10, 1fr)",
-                  gap: "8px",
-                  marginBottom: "10px",
-                }}
-              >
-                {iconOptions.map((icon) => (
+              <label className="app-label mb-3 block">
+                Icon
+              </label>
+
+              <div className="grid grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10">
+                {iconOptions.map((icon, index) => (
                   <button
-                    key={icon}
+                    key={`${icon}-${index}`}
                     type="button"
                     onClick={() => setFormData({ ...formData, icon })}
-                    style={{
-                      padding: "8px",
-                      border:
-                        formData.icon === icon
-                          ? "2px solid #3498db"
-                          : "1px solid #ddd",
-                      borderRadius: "4px",
-                      background: formData.icon === icon ? "#e3f2fd" : "white",
-                      cursor: "pointer",
-                      fontSize: "18px",
-                    }}
+                    className={`app-icon-option ${
+                      formData.icon === icon ? "selected" : ""
+                    }`}
+                    title={`Select ${icon}`}
                   >
                     {icon}
                   </button>
                 ))}
               </div>
-              <input
-                type="text"
-                className="form-input"
-                value={formData.icon}
-                onChange={(e) =>
-                  setFormData({ ...formData, icon: e.target.value })
-                }
-                placeholder="Select an icon above or enter custom"
-                required
-              />
+
+              {/* Selected Icon Input */}
+              <div className="mt-4">
+                <label className="app-label mb-2 block">
+                  Selected Icon
+                </label>
+
+                <div className="flex items-center gap-3">
+                  {formData.icon && (
+                    <div className="app-icon-chip h-11 w-11 rounded-lg text-2xl">
+                      {formData.icon}
+                    </div>
+                  )}
+
+                  <input
+                    type="text"
+                    className="app-input min-w-0 flex-1"
+                    value={formData.icon}
+                    onChange={(e) =>
+                      setFormData({ ...formData, icon: e.target.value })
+                    }
+                    placeholder="Select an icon above or enter custom"
+                    required
+                  />
+                </div>
+              </div>
             </div>
 
-            <div style={{ display: "flex", gap: "10px" }}>
-              <button type="submit" className="btn btn-success">
+            {/* Form Actions */}
+            <div className="flex flex-wrap items-center gap-3 border-t border-app-light pt-5">
+              <button
+                type="submit"
+                className="app-button-primary"
+              >
                 {editingServiceType
                   ? "Update Service Type"
                   : "Create Service Type"}
               </button>
+
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="app-button-secondary"
                 onClick={resetForm}
               >
                 Cancel
@@ -667,12 +722,16 @@ const ServiceTypes = () => {
           </form>
         )}
 
+        {/* Service Types Table */}
         <DataTable
           data={serviceTypes}
           onEdit={handleEdit}
           onDelete={handleDelete}
           columns={[
-            { key: "name", header: "Name" },
+            {
+              key: "name",
+              header: "Name",
+            },
             {
               key: "service",
               header: "Service",
@@ -684,22 +743,24 @@ const ServiceTypes = () => {
               render: (s) => (
                 <div className="flex items-center gap-2">
                   <div
+                    className="h-5 w-5 shrink-0 rounded border border-app-light"
                     style={{
-                      width: "20px",
-                      height: "20px",
                       backgroundColor: s.colorForMarking,
-                      borderRadius: "4px",
-                      border: "1px solid #ddd",
                     }}
                   />
-                  {s.colorForMarking}
+
+                  <span className="text-sm text-app-secondary">
+                    {s.colorForMarking}
+                  </span>
                 </div>
               ),
             },
             {
               key: "icon",
               header: "Icon",
-              render: (s) => <span className="text-lg">{s.icon}</span>,
+              render: (s) => (
+                <span className="text-xl">{s.icon}</span>
+              ),
             },
             {
               key: "createdAt",
@@ -709,10 +770,16 @@ const ServiceTypes = () => {
           ]}
         />
 
+        {/* Empty State */}
         {serviceTypes.length === 0 && (
-          <div style={{ textAlign: "center", padding: "40px", color: "#666" }}>
-            No service types found. Create your first service type to get
-            started.
+          <div className="app-empty-state">
+            <p className="font-medium text-app-primary">
+              No service types found
+            </p>
+
+            <p className="mt-1 text-sm text-app-secondary">
+              Create your first service type to get started.
+            </p>
           </div>
         )}
       </div>
@@ -721,3 +788,4 @@ const ServiceTypes = () => {
 };
 
 export default ServiceTypes;
+

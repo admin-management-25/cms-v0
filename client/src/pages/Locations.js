@@ -351,7 +351,7 @@ const Locations = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="bg-white shadow-lg rounded-2xl p-6 lg:p-8">
         <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
           <h2 className="text-3xl font-bold text-gray-800 tracking-wide">

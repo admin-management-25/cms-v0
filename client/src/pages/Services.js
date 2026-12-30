@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -86,31 +87,50 @@ const Services = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900 p-4 sm:p-6 lg:p-8">
-      <div className="bg-white shadow-lg rounded-2xl p-6 lg:p-8">
-        {/* Header and Search */}
-        <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-          <h2 className="text-3xl font-bold text-gray-800 tracking-wide">
+    <div className="app-page min-h-screen p-4 sm:p-6 lg:p-8">
+      <div className="app-card rounded-2xl p-6 shadow-lg lg:p-8">
+
+        {/* Header */}
+        <div className="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <h2 className="text-2xl font-bold tracking-wide text-app-primary sm:text-3xl">
             Service Management
           </h2>
+
           <button
-            className="btn btn-primary"
+            className="app-button-primary"
             onClick={() => setShowForm(!showForm)}
           >
             {showForm ? "Cancel" : "Add New Service"}
           </button>
         </div>
 
-        {error && <div className="error">{error}</div>}
-        {success && <div className="success">{success}</div>}
+        {/* Notifications */}
+        {error && (
+          <div className="app-alert-error mb-4 rounded-lg px-4 py-3">
+            {error}
+          </div>
+        )}
 
+        {success && (
+          <div className="app-alert-success mb-4 rounded-lg px-4 py-3">
+            {success}
+          </div>
+        )}
+
+        {/* Service Form */}
         {showForm && (
-          <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
+          <form
+            onSubmit={handleSubmit}
+            className="app-panel mb-6 space-y-5 rounded-xl p-5 sm:p-6"
+          >
             <div className="form-group">
-              <label className="form-label">Service Name</label>
+              <label className="app-label mb-2 block">
+                Service Name
+              </label>
+
               <input
                 type="text"
-                className="form-input"
+                className="app-input w-full"
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -121,10 +141,13 @@ const Services = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Image URL (Optional)</label>
+              <label className="app-label mb-2 block">
+                Image URL (Optional)
+              </label>
+
               <input
                 type="url"
-                className="form-input"
+                className="app-input w-full"
                 value={formData.image}
                 onChange={(e) =>
                   setFormData({ ...formData, image: e.target.value })
@@ -133,13 +156,18 @@ const Services = () => {
               />
             </div>
 
-            <div style={{ display: "flex", gap: "10px" }}>
-              <button type="submit" className="btn btn-success">
+            {/* Form Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="submit"
+                className="app-button-primary"
+              >
                 {editingService ? "Update Service" : "Create Service"}
               </button>
+
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="app-button-secondary"
                 onClick={resetForm}
               >
                 Cancel
@@ -148,12 +176,16 @@ const Services = () => {
           </form>
         )}
 
+        {/* Services Table */}
         <DataTable
           data={services}
           onEdit={handleEdit}
           onDelete={handleDelete}
           columns={[
-            { key: "name", header: "Name" },
+            {
+              key: "name",
+              header: "Name",
+            },
             {
               key: "image",
               header: "Image",
@@ -162,10 +194,12 @@ const Services = () => {
                   <img
                     src={s.image}
                     alt={s.name}
-                    className="w-12 h-12 object-cover rounded"
+                    className="h-12 w-12 rounded-lg border border-app-light bg-app-surface-alt object-cover"
                   />
                 ) : (
-                  "No image"
+                  <span className="text-sm text-app-muted">
+                    No image
+                  </span>
                 ),
             },
             {
@@ -176,9 +210,15 @@ const Services = () => {
           ]}
         />
 
+        {/* Empty State */}
         {services.length === 0 && (
-          <div style={{ textAlign: "center", padding: "40px", color: "#666" }}>
-            No services found. Create your first service to get started.
+          <div className="app-empty-state">
+            <p className="text-app-primary font-medium">
+              No services found
+            </p>
+            <p className="mt-1 text-sm text-app-secondary">
+              Create your first service to get started.
+            </p>
           </div>
         )}
       </div>

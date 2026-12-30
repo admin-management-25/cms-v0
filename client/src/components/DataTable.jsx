@@ -10,7 +10,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-export function DataTable({ columns, data, onEdit, onDelete }) {
+export function DataTable({ columns, data, onEdit, onDelete, onRowClick }) {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
 
   // Handle sorting
@@ -45,107 +45,124 @@ export function DataTable({ columns, data, onEdit, onDelete }) {
   };
 
   return (
-    <div className="bg-gradient-to-br from-white to-blue-50/30 rounded-2xl shadow-lg border border-blue-100/50 overflow-hidden backdrop-blur-sm">
+    <div className="app-card overflow-hidden rounded-2xl p-0">
       {/* Table */}
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="bg-gradient-to-r from-gray-50 to-blue-50/50 border-b border-blue-100/30">
+      <div className="app-table-wrap">
+        <table className="app-table">
+          <thead className="app-table-head">
+            <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`p-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider cursor-pointer hover:bg-blue-100/30 transition-all duration-200 ${
+                  className={`cursor-pointer px-5 py-5 text-left text-sm font-bold uppercase tracking-wider transition-colors duration-200 sm:text-base ${
                     col.className || ""
                   }`}
                   onClick={() => col.sortable !== false && handleSort(col.key)}
                 >
                   <div className="flex items-center gap-2">
                     {col.icon && (
-                      <col.icon size={16} className="text-blue-500" />
+                      <col.icon size={17} className="text-app-accent" />
                     )}
+
                     {col.header}
+
                     {col.sortable !== false && (
-                      <div className="flex flex-col ml-1">
+                      <div className="ml-1 flex flex-col">
                         <ChevronUp
-                          size={12}
-                          className={`${
+                          size={13}
+                          className={`transition-colors ${
                             sortConfig.key === col.key &&
                             sortConfig.direction === "asc"
-                              ? "text-blue-600"
-                              : "text-gray-300"
-                          } transition-colors`}
+                              ? "text-app-accent"
+                              : "text-app-muted"
+                          }`}
                         />
+
                         <ChevronDown
-                          size={12}
-                          className={`-mt-1 ${
+                          size={13}
+                          className={`-mt-1 transition-colors ${
                             sortConfig.key === col.key &&
                             sortConfig.direction === "desc"
-                              ? "text-blue-600"
-                              : "text-gray-300"
-                          } transition-colors`}
+                              ? "text-app-accent"
+                              : "text-app-muted"
+                          }`}
                         />
                       </div>
                     )}
                   </div>
                 </th>
               ))}
+
               {(onEdit || onDelete) && (
-                <th className="p-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-5 py-5 text-left text-sm font-bold uppercase tracking-wider sm:text-base">
                   <div className="flex items-center gap-2">
-                    <Zap size={16} className="text-blue-500" />
+                    <Zap size={17} className="text-app-accent" />
                     Actions
                   </div>
                 </th>
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-blue-100/20">
+
+          <tbody>
             {sortedData.length > 0 ? (
               sortedData.map((item, index) => (
                 <tr
                   key={item._id || index}
-                  className="hover:bg-gradient-to-r from-blue-50/50 to-purple-50/30 transition-all duration-200 group"
+                  onClick={() => onRowClick?.(item)}
+                  className={`app-table-row ${
+                    onRowClick ? "cursor-pointer" : ""
+                  }`}
                 >
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className={`p-4 text-sm text-gray-700 group-hover:text-gray-900 transition-colors ${
-                        col.className || ""
-                      }`}
+                      className={`app-table-cell ${col.className || ""}`}
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-3">
                         {col.icon && (
-                          <div className="p-1.5 bg-blue-100 rounded-lg">
-                            <col.icon size={14} className="text-blue-600" />
+                          <div className="app-icon-chip rounded-lg p-2">
+                            <col.icon size={16} />
                           </div>
                         )}
-                        <span className="font-medium">
+
+                        <span className="font-semibold leading-relaxed">
                           {col.render ? col.render(item) : item[col.key]}
                         </span>
                       </div>
                     </td>
                   ))}
+
                   {(onEdit || onDelete) && (
-                    <td className="p-4">
-                      <div className="flex items-center gap-2">
+                    <td className="app-table-cell">
+                      <div className="flex items-center gap-3">
                         {onEdit && (
                           <button
-                            className="p-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl group/btn relative overflow-hidden"
-                            onClick={() => onEdit(item)}
+                            type="button"
+                            className="app-button-secondary rounded-lg p-3 transition-colors"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onEdit(item);
+                            }}
                             title="Edit"
+                            aria-label="Edit"
                           >
-                            <Edit3 size={16} />
-                            <div className="absolute inset-0 bg-white/20 transform -translate-x-full group-hover/btn:translate-x-full transition-transform duration-300" />
+                            <Edit3 size={17} />
                           </button>
                         )}
+
                         {onDelete && (
                           <button
-                            className="p-2.5 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-xl hover:from-red-600 hover:to-red-700 transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl group/btn relative overflow-hidden"
-                            onClick={() => onDelete(item._id)}
+                            type="button"
+                            className="app-danger-button rounded-lg p-3 transition-colors"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onDelete(item._id);
+                            }}
                             title="Delete"
+                            aria-label="Delete"
                           >
-                            <Trash2 size={16} />
-                            <div className="absolute inset-0 bg-white/20 transform -translate-x-full group-hover/btn:translate-x-full transition-transform duration-300" />
+                            <Trash2 size={17} />
                           </button>
                         )}
                       </div>
@@ -157,19 +174,20 @@ export function DataTable({ columns, data, onEdit, onDelete }) {
               <tr>
                 <td
                   colSpan={columns.length + (onEdit || onDelete ? 1 : 0)}
-                  className="p-12 text-center"
+                  className="app-table-empty"
                 >
                   <div className="flex flex-col items-center justify-center py-8">
-                    <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
+                    <div className="app-icon-chip mb-6 flex h-20 w-20 items-center justify-center rounded-2xl">
                       {React.createElement(getRandomIcon(), {
-                        size: 32,
-                        className: "text-blue-500",
+                        size: 34,
                       })}
                     </div>
-                    <p className="text-lg font-bold text-gray-700 mb-2">
+
+                    <p className="mb-2 text-xl font-bold text-app-primary">
                       No data available
                     </p>
-                    <p className="text-sm text-gray-500 max-w-md">
+
+                    <p className="max-w-md text-base text-app-secondary">
                       Your network data will appear here once you start adding
                       locations and services.
                     </p>
@@ -180,25 +198,6 @@ export function DataTable({ columns, data, onEdit, onDelete }) {
           </tbody>
         </table>
       </div>
-
-      {/* Table Footer */}
-      {/* <div className="px-6 py-4 bg-gradient-to-r from-gray-50/50 to-blue-50/30 border-t border-blue-100/30">
-        <div className="flex items-center justify-between text-sm text-gray-600">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-            <span className="font-medium">System Status: </span>
-            <span className="text-green-600 font-semibold">
-              All Systems Operational
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full font-medium">
-              Last updated: Just now
-            </span>
-          </div>
-        </div>
-      </div> */}
     </div>
   );
 }

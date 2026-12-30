@@ -1,4 +1,4 @@
-// pages/AreaNames.js
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -11,6 +11,7 @@ const AreaNames = () => {
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingAreaName, setEditingAreaName] = useState(null);
+
   const [formData, setFormData] = useState({
     name: "",
     coordinates: {
@@ -18,10 +19,12 @@ const AreaNames = () => {
       longitude: "",
     },
   });
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+
   const [itemsPerPage] = useState(10);
 
   useEffect(() => {
@@ -70,13 +73,17 @@ const AreaNames = () => {
       };
 
       let response;
+
       if (editingAreaName) {
         response = await axios.put(
           `/api/area-names/${editingAreaName._id}`,
           areaNameData
         );
       } else {
-        response = await axios.post("/api/area-names", areaNameData);
+        response = await axios.post(
+          "/api/area-names",
+          areaNameData
+        );
       }
 
       setSuccess(
@@ -84,18 +91,23 @@ const AreaNames = () => {
           ? "Area name updated successfully"
           : "Area name created successfully"
       );
+
       fetchData();
       resetForm();
     } catch (err) {
       console.error("Submission error:", err);
+
       setError(
-        err.response?.data?.message || err.message || "Operation failed"
+        err.response?.data?.message ||
+          err.message ||
+          "Operation failed"
       );
     }
   };
 
   const handleEdit = (areaName) => {
     setEditingAreaName(areaName);
+
     setFormData({
       name: areaName.name || "",
       coordinates: {
@@ -103,13 +115,17 @@ const AreaNames = () => {
         longitude: areaName.coordinates.longitude.toString(),
       },
     });
+
     setShowForm(true);
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm("Are you sure you want to delete this area name?")) {
+    if (
+      window.confirm("Are you sure you want to delete this area name?")
+    ) {
       try {
         await axios.delete(`/api/area-names/${id}`);
+
         setSuccess("Area name deleted successfully");
         fetchData();
       } catch (error) {
@@ -122,8 +138,12 @@ const AreaNames = () => {
   const resetForm = () => {
     setFormData({
       name: "",
-      coordinates: { latitude: "", longitude: "" },
+      coordinates: {
+        latitude: "",
+        longitude: "",
+      },
     });
+
     setEditingAreaName(null);
     setShowForm(false);
   };
@@ -139,6 +159,7 @@ const AreaNames = () => {
               longitude: position.coords.longitude.toString(),
             },
           });
+
           setSuccess("Current location detected!");
         },
         () => {
@@ -162,42 +183,51 @@ const AreaNames = () => {
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+
   const currentAreaNames = filteredAreaNames.slice(
     indexOfFirstItem,
     indexOfLastItem
   );
-  const totalPages = Math.ceil(filteredAreaNames.length / itemsPerPage);
 
-  const handlePageChange = (pageNumber) => setCurrentPage(pageNumber);
+  const totalPages = Math.ceil(
+    filteredAreaNames.length / itemsPerPage
+  );
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
 
   const renderPagination = () => {
     if (totalPages <= 1) return null;
+
     return (
-      <div className="flex justify-center mt-6">
+      <div className="mt-6 flex flex-wrap justify-center gap-2">
         <button
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="px-4 py-2 mx-1 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+          className="app-button-secondary rounded-lg px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           Previous
         </button>
+
         {[...Array(totalPages)].map((_, i) => (
           <button
             key={i + 1}
             onClick={() => handlePageChange(i + 1)}
-            className={`px-4 py-2 mx-1 rounded-lg transition-colors ${
+            className={`rounded-lg px-4 py-2 font-medium transition-colors ${
               i + 1 === currentPage
-                ? "bg-purple-600 text-white font-semibold"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                ? "app-button-primary"
+                : "app-button-secondary"
             }`}
           >
             {i + 1}
           </button>
         ))}
+
         <button
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="px-4 py-2 mx-1 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+          className="app-button-secondary rounded-lg px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           Next
         </button>
@@ -210,26 +240,32 @@ const AreaNames = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-900 p-4 sm:p-6 lg:p-8">
-      <div className="bg-white shadow-lg rounded-2xl p-6 lg:p-8">
-        <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-          <h2 className="text-3xl font-bold text-gray-800 tracking-wide">
+    <div className="app-page min-h-screen p-4 sm:p-6 lg:p-8">
+      <div className="app-card p-6 lg:p-8">
+
+        {/* Page Header */}
+        <div className="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <h2 className="text-3xl font-bold tracking-wide text-app-primary">
             📍 Area Name Management
           </h2>
-          <div className="flex items-center gap-4 w-full sm:w-auto">
-            <div className="relative flex-1 sm:flex-initial sm:w-64">
+
+          <div className="flex w-full items-center gap-4 sm:w-auto">
+
+            {/* Search */}
+            <div className="relative flex-1 sm:w-64 sm:flex-initial">
               <input
                 type="text"
                 placeholder="Search area names..."
-                className="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors"
+                className="app-input pl-10"
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
               />
+
               <svg
-                className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-app-muted"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -240,56 +276,68 @@ const AreaNames = () => {
                 />
               </svg>
             </div>
+
             <button
               onClick={() => setShowForm(!showForm)}
-              className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors whitespace-nowrap"
+              className="app-button-primary whitespace-nowrap"
             >
               {showForm ? "Cancel" : "+ Add Area"}
             </button>
           </div>
         </div>
 
+        {/* Notifications */}
         {error && (
-          <div className="mb-4 p-4 rounded-lg bg-red-100 text-red-700">
+          <div className="app-alert-error mb-4 rounded-lg p-4">
             {error}
           </div>
         )}
+
         {success && (
-          <div className="mb-4 p-4 rounded-lg bg-green-100 text-green-700">
+          <div className="app-alert-success mb-4 rounded-lg p-4">
             {success}
           </div>
         )}
 
+        {/* Area Name Form */}
         {showForm && (
           <form
             onSubmit={handleSubmit}
-            className="space-y-6 border border-gray-200 rounded-xl p-6 mb-8 bg-gray-50 shadow-inner"
+            className="app-panel mb-8 space-y-6 p-6"
           >
+
+            {/* Area Name */}
             <div>
-              <label className="block text-sm font-medium mb-2 text-gray-700">
+              <label className="app-label mb-2 block text-sm font-medium">
                 Area Name *
               </label>
+
               <input
                 type="text"
-                className="w-full border-gray-300 rounded-lg px-4 py-2 bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:outline-none transition-colors"
+                className="app-input"
                 value={formData.name}
                 onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
+                  setFormData({
+                    ...formData,
+                    name: e.target.value,
+                  })
                 }
                 placeholder="Enter area name (e.g., Downtown, City Center)"
                 required
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            {/* Coordinates */}
+            <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-700">
+                <label className="app-label mb-2 block text-sm font-medium">
                   Latitude *
                 </label>
+
                 <input
                   type="number"
                   step="any"
-                  className="w-full border-gray-300 rounded-lg px-4 py-2 bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:outline-none transition-colors"
+                  className="app-input"
                   value={formData.coordinates.latitude}
                   onChange={(e) =>
                     setFormData({
@@ -304,14 +352,16 @@ const AreaNames = () => {
                   required
                 />
               </div>
+
               <div>
-                <label className="block text-sm font-medium mb-2 text-gray-700">
+                <label className="app-label mb-2 block text-sm font-medium">
                   Longitude *
                 </label>
+
                 <input
                   type="number"
                   step="any"
-                  className="w-full border-gray-300 rounded-lg px-4 py-2 bg-white text-gray-900 focus:ring-2 focus:ring-purple-500 focus:outline-none transition-colors"
+                  className="app-input"
                   value={formData.coordinates.longitude}
                   onChange={(e) =>
                     setFormData({
@@ -326,25 +376,30 @@ const AreaNames = () => {
                   required
                 />
               </div>
+
               <button
                 type="button"
-                className="w-full px-4 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300 transition-colors"
+                className="app-button-secondary w-full rounded-lg px-4 py-3 text-sm transition-colors"
                 onClick={getCurrentLocation}
               >
                 📍 Get Current Location
               </button>
             </div>
 
-            <div className="flex gap-4">
+            {/* Form Actions */}
+            <div className="flex flex-wrap gap-4">
               <button
                 type="submit"
-                className="px-6 py-2 bg-purple-600 text-white rounded-lg shadow hover:bg-purple-700 transition-colors"
+                className="app-button-primary rounded-lg px-6 py-2 shadow-sm transition-colors"
               >
-                {editingAreaName ? "Update Area Name" : "Create Area Name"}
+                {editingAreaName
+                  ? "Update Area Name"
+                  : "Create Area Name"}
               </button>
+
               <button
                 type="button"
-                className="px-6 py-2 bg-gray-400 text-white rounded-lg shadow hover:bg-gray-500 transition-colors"
+                className="app-button-secondary rounded-lg px-6 py-2 shadow-sm transition-colors"
                 onClick={resetForm}
               >
                 Cancel
@@ -353,6 +408,7 @@ const AreaNames = () => {
           </form>
         )}
 
+        {/* Area Names Table */}
         <DataTable
           data={currentAreaNames}
           onEdit={handleEdit}
@@ -372,9 +428,13 @@ const AreaNames = () => {
               key: "coordinates",
               header: "Coordinates",
               render: (a) => (
-                <div className="text-xs">
-                  <div>Lat: {a.coordinates.latitude.toFixed(6)}</div>
-                  <div>Lng: {a.coordinates.longitude.toFixed(6)}</div>
+                <div className="text-xs text-app-secondary">
+                  <div>
+                    Lat: {a.coordinates.latitude.toFixed(6)}
+                  </div>
+                  <div>
+                    Lng: {a.coordinates.longitude.toFixed(6)}
+                  </div>
                 </div>
               ),
             },
@@ -382,22 +442,27 @@ const AreaNames = () => {
               key: "createdAt",
               header: "Created At",
               className: "hidden lg:table-cell",
-              render: (a) => new Date(a.createdAt).toLocaleDateString(),
+              render: (a) =>
+                new Date(a.createdAt).toLocaleDateString(),
             },
             {
               key: "updatedAt",
               header: "Last Updated",
               className: "hidden xl:table-cell",
-              render: (a) => new Date(a.updatedAt).toLocaleDateString(),
+              render: (a) =>
+                new Date(a.updatedAt).toLocaleDateString(),
             },
           ]}
         />
+
+        {/* Empty Search Result */}
         {currentAreaNames.length === 0 && (
-          <div className="text-center text-gray-500 py-8">
+          <div className="py-8 text-center text-app-secondary">
             No area names match your search or exist.
           </div>
         )}
 
+        {/* Pagination */}
         {renderPagination()}
       </div>
     </div>
