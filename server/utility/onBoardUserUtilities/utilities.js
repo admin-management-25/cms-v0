@@ -82,6 +82,55 @@ const axios = require("axios");
 const dns = require("dns").promises;
 const net = require("net");
 
+
+const TEST_IMAGE =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+const checkCloudinary = async ({ cloudName, uploadPreset }) => {
+  // The cloud name goes into the URL path, so lock it down
+  if (!/^[a-zA-Z0-9_-]+$/.test(cloudName)) {
+    throw new Error("Cloud name can only contain letters, numbers, - and _");
+  }
+
+  const base = `https://api.cloudinary.com/v1_1/${cloudName}`;
+  const form = new FormData(); // global in Node 18+
+  form.append("file", TEST_IMAGE);
+  form.append("upload_preset", uploadPreset);
+
+  let res, data;
+  try {
+    res = await fetch(`${base}/image/upload`, {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(10000),
+    });
+    data = await res.json().catch(() => ({}));
+  } catch {
+    throw new Error("Could not reach Cloudinary");
+  }
+
+  if (!res.ok) {
+    const msg = data?.error?.message || `HTTP ${res.status}`;
+    if (/invalid cloud_name/i.test(msg)) throw new Error("Cloud name not found");
+    if (/preset not found/i.test(msg)) throw new Error("Upload preset not found");
+    if (/whitelisted|unsigned/i.test(msg)) {
+      throw new Error("Upload preset must be set to 'Unsigned' in Cloudinary settings");
+    }
+    throw new Error(`Cloudinary rejected the upload: ${msg}`);
+  }
+
+  // Clean up the test image if the preset returns a delete token
+  // (preset setting: "Return delete token")
+  if (data.delete_token) {
+    fetch(`${base}/delete_by_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: data.delete_token }),
+    }).catch(() => {});
+  }
+};
+
+
 // ---------------------------------------------------------------
 // 1. MONGO
 // ---------------------------------------------------------------
@@ -224,4 +273,4 @@ const checkImageService = async (rawUrl) => {
   }
 };
 
-module.exports = { buildMongoUrl, checkMongo, checkOlaMaps, checkImageService };
+module.exports = { buildMongoUrl, checkMongo, checkOlaMaps, checkImageService, checkCloudinary };

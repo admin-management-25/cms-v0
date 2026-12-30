@@ -72,6 +72,7 @@ const Dashboard = () => {
   const [serviceTypes, setServiceTypes] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const user = useUserStore((state) => state.user);
 
   useEffect(() => {
     fetchDashboardData();

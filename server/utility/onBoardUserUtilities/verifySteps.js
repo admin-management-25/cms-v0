@@ -3,6 +3,15 @@ const crypto = require("crypto");
 // const mongoose = require("mongoose");
 // const axios = require("axios");
 
+exports.verifyImage = async ({ cloudinaryCloudName, cloudinaryUploadPreset }) => {
+  if (!cloudinaryCloudName || !cloudinaryUploadPreset) {
+    throw new Error("cloudinaryCloudName and cloudinaryUploadPreset are required");
+  }
+  await checkCloudinary({
+    cloudName: cloudinaryCloudName.trim(),
+    uploadPreset: cloudinaryUploadPreset.trim(),
+  });
+};
 
 // // 32-byte key, store in .env as 64 hex chars: openssl rand -hex 32
 const KEY = Buffer.from(process.env.ENCRYPTION_KEY, "hex");
